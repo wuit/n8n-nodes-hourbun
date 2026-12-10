@@ -1,0 +1,62 @@
+{
+	"name": "n8n-nodes-hourbun",
+	"version": "0.1.0",
+	"description": "n8n community nodes for Hourbun time tracking and invoicing",
+	"license": "MIT",
+	"homepage": "https://hourbun.com",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"hourbun",
+		"time-tracking",
+		"invoicing",
+		"timesheets",
+		"expenses"
+	],
+	"author": {
+		"name": "Wuit Pty Ltd",
+		"email": "support@hourbun.com",
+		"url": "https://hourbun.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/wuit/n8n-nodes-hourbun.git"
+	},
+	"bugs": {
+		"url": "https://github.com/wuit/n8n-nodes-hourbun/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "node --test test/*.test.mjs",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/HourbunApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/Hourbun/Hourbun.node.js",
+			"dist/nodes/Hourbun/HourbunTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}
