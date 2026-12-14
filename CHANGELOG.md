@@ -2,6 +2,10 @@
 
 All notable changes to this project will be documented in this file.
 
+## 0.1.1
+
+- Added concrete usage examples to `README.md` covering the **Hourbun** action node (`Time Entry` → `Create`, `Invoice` → `Get Many`) and **Hourbun Trigger** node (`invoice.paid`).
+
 ## 0.1.0
 
 - Initial release of `n8n-nodes-hourbun`.

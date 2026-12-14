@@ -8,6 +8,7 @@ This is an n8n community node package for [Hourbun](https://hourbun.com) time tr
 - [Credentials](#credentials)
 - [Operations](#operations)
 - [Trigger Events](#trigger-events)
+- [Usage Examples](#usage-examples)
 - [Compatibility](#compatibility)
 - [Resources](#resources)
 
@@ -79,6 +80,38 @@ Supported events:
 - `invoice.paid`
 - `estimate.accepted`
 - `estimate.declined`
+
+## Usage Examples
+
+### Log time from a Slack message
+
+Record a time entry in Hourbun whenever a message or slash command arrives from Slack (or any upstream trigger node that supplies a duration and note):
+
+1. Add a **Slack Trigger** (or **Webhook**) node to receive the incoming message, and parse the duration and note if needed.
+2. Add an **Hourbun** node using an **Hourbun API** credential with **Read and write** access:
+   - **Resource**: `Time Entry`
+   - **Operation**: `Create`
+   - **Project Task**: Pick a task via **From List**, or switch to **ID** to pass a project task UUID dynamically.
+   - **Duration Type**: `Hours` (or `Duration in Seconds` if your upstream node outputs seconds)
+   - **Hours**: `={{ $json.hours }}` (accepts decimal hours or shorthand such as `1.5`, `2h`, `1:30`, or `90m`)
+   - **Additional Fields** → **Notes**: `={{ $json.text }}`
+   - **Additional Fields** → **Spent On** *(optional)*: `YYYY-MM-DD` date (defaults to workspace today)
+
+When executed, the node creates the entry via `POST /api/v1/time_entries` and outputs the created time entry JSON.
+
+### Post new paid invoices to a channel
+
+Notify your team in Slack (or Discord / Microsoft Teams) automatically whenever an invoice is paid in Hourbun:
+
+1. Add an **Hourbun Trigger** node using an **Hourbun API** credential with **Read and write** access:
+   - **Events**: Select `Invoice Paid` (`invoice.paid`)
+2. Connect a **Slack** node (e.g. **Message** → **Send**) and compose the notification using the webhook payload fields:
+   ```text
+   Invoice {{ $json.data.number }} for {{ $json.data.client_name }} was paid ({{ $json.data.currency }} {{ $json.data.total }}).
+   ```
+3. Activate the workflow. n8n automatically registers the webhook in Hourbun, verifies incoming `Hourbun-Signature` headers, and removes the webhook if the workflow is deactivated.
+
+> **Scheduled alternative:** To pull paid invoices on a schedule instead of reacting to webhooks, pair a **Schedule Trigger** with an **Hourbun** node set to **Resource**: `Invoice`, **Operation**: `Get Many`, **Filters → Status**: `Paid`, and **Filters → From Date** / **To Date** in `YYYY-MM-DD` format.
 
 ## Compatibility
 
