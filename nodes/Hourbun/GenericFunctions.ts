@@ -14,10 +14,7 @@ const DEFAULT_BASE_URL = 'https://hourbun.com';
 const MAX_PER_PAGE = 100;
 
 export type HourbunContext =
-	| IExecuteFunctions
-	| IHookFunctions
-	| ILoadOptionsFunctions
-	| IWebhookFunctions;
+	IExecuteFunctions | IHookFunctions | ILoadOptionsFunctions | IWebhookFunctions;
 
 export function normalizeBaseUrl(rawUrl: unknown): string {
 	const value =

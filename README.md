@@ -92,85 +92,85 @@ Automatically create a time entry in Hourbun when a message or slash command arr
 1. Add a **Slack Trigger** (or **Webhook**) node that emits an item containing the duration and note, for example:
    ```json
    {
-     "hours": "1.5",
-     "text": "Investigated webhook retries",
-     "spentOn": "2026-01-15"
+   	"hours": "1.5",
+   	"text": "Investigated webhook retries",
+   	"spentOn": "2026-01-15"
    }
    ```
 2. Add an **Hourbun** node with an **Hourbun API** credential (**Read and write** access) and configure:
    - **Resource**: `Time Entry`
    - **Operation**: `Create`
    - **Project Task**: Choose a task via **From List**, or switch to **ID** and supply a project task UUID.
-   - **Duration Type**: `Hours` *(or `Duration in Seconds` for exact seconds)*
-   - **Hours**: `={{ $json.hours }}` *(accepts decimal hours or shorthand such as `1.5`, `2h`, `1:30`, `90m`)*
+   - **Duration Type**: `Hours` _(or `Duration in Seconds` for exact seconds)_
+   - **Hours**: `={{ $json.hours }}` _(accepts decimal hours or shorthand such as `1.5`, `2h`, `1:30`, `90m`)_
    - **Additional Fields** → **Notes**: `={{ $json.text }}`
-   - **Additional Fields** → **Spent On** *(optional)*: `={{ $json.spentOn }}` *(YYYY-MM-DD; defaults to workspace today)*
+   - **Additional Fields** → **Spent On** _(optional)_: `={{ $json.spentOn }}` _(YYYY-MM-DD; defaults to workspace today)_
 
 **Example node output (`POST /api/v1/time_entries`):**
 
 ```json
 {
-  "id": "0195a1b2-3c4d-7e5f-8a9b-0c1d2e3f4a5b",
-  "spent_on": "2026-01-15",
-  "hours": "1.5",
-  "duration_seconds": 5400,
-  "notes": "Investigated webhook retries",
-  "state": "open",
-  "client_name": "Acme Corp",
-  "project_name": "Website Redesign",
-  "task_name": "Engineering"
+	"id": "0195a1b2-3c4d-7e5f-8a9b-0c1d2e3f4a5b",
+	"spent_on": "2026-01-15",
+	"hours": "1.5",
+	"duration_seconds": 5400,
+	"notes": "Investigated webhook retries",
+	"state": "open",
+	"client_name": "Acme Corp",
+	"project_name": "Website Redesign",
+	"task_name": "Engineering"
 }
 ```
 
-**Copy-pasteable n8n workflow JSON:**
+**Copy-pasteable n8n workflow JSON** _(expects a `POST` JSON body with `hours`, `text`, and `spentOn`)_:
 
 ```json
 {
-  "nodes": [
-    {
-      "parameters": {
-        "httpMethod": "POST",
-        "path": "log-time"
-      },
-      "name": "Webhook",
-      "type": "n8n-nodes-base.webhook",
-      "typeVersion": 2,
-      "position": [240, 300]
-    },
-    {
-      "parameters": {
-        "resource": "timeEntry",
-        "operation": "create",
-        "projectTaskId": {
-          "mode": "id",
-          "value": "00000000-0000-0000-0000-000000000000"
-        },
-        "durationType": "hours",
-        "hours": "={{ $json.body.hours }}",
-        "additionalFields": {
-          "notes": "={{ $json.body.text }}",
-          "spentOn": "={{ $json.body.spentOn }}"
-        }
-      },
-      "name": "Hourbun",
-      "type": "n8n-nodes-hourbun.hourbun",
-      "typeVersion": 1,
-      "position": [480, 300]
-    }
-  ],
-  "connections": {
-    "Webhook": {
-      "main": [
-        [
-          {
-            "node": "Hourbun",
-            "type": "main",
-            "index": 0
-          }
-        ]
-      ]
-    }
-  }
+	"nodes": [
+		{
+			"parameters": {
+				"httpMethod": "POST",
+				"path": "log-time"
+			},
+			"name": "Webhook",
+			"type": "n8n-nodes-base.webhook",
+			"typeVersion": 2,
+			"position": [240, 300]
+		},
+		{
+			"parameters": {
+				"resource": "timeEntry",
+				"operation": "create",
+				"projectTaskId": {
+					"mode": "id",
+					"value": "00000000-0000-0000-0000-000000000000"
+				},
+				"durationType": "hours",
+				"hours": "={{ $json.body.hours }}",
+				"additionalFields": {
+					"notes": "={{ $json.body.text }}",
+					"spentOn": "={{ $json.body.spentOn }}"
+				}
+			},
+			"name": "Hourbun",
+			"type": "n8n-nodes-hourbun.hourbun",
+			"typeVersion": 1,
+			"position": [480, 300]
+		}
+	],
+	"connections": {
+		"Webhook": {
+			"main": [
+				[
+					{
+						"node": "Hourbun",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	}
 }
 ```
 
@@ -185,19 +185,19 @@ Notify a Slack, Discord, or Microsoft Teams channel whenever a client pays an in
 2. When an invoice is marked paid, the trigger emits the verified webhook payload:
    ```json
    {
-     "id": "0195a1b2-7f00-7a1b-9c2d-3e4f5a6b7c8d",
-     "type": "invoice.paid",
-     "created_at": "2026-01-20T14:32:00Z",
-     "workspace_id": "0195a000-0000-7000-8000-000000000001",
-     "data": {
-       "id": "0195a1b0-1111-7222-8333-444444444444",
-       "number": "INV-0042",
-       "status": "paid",
-       "client_name": "Acme Corp",
-       "currency": "USD",
-       "total": "2400.00",
-       "amount_paid": "2400.00"
-     }
+   	"id": "0195a1b2-7f00-7a1b-9c2d-3e4f5a6b7c8d",
+   	"type": "invoice.paid",
+   	"created_at": "2026-01-20T14:32:00Z",
+   	"workspace_id": "0195a000-0000-7000-8000-000000000001",
+   	"data": {
+   		"id": "0195a1b0-1111-7222-8333-444444444444",
+   		"number": "INV-0042",
+   		"status": "paid",
+   		"client_name": "Acme Corp",
+   		"currency": "USD",
+   		"total": "2400.00",
+   		"amount_paid": "2400.00"
+   	}
    }
    ```
 3. Connect a **Slack** node (**Resource**: `Message`, **Operation**: `Send`) and set **Message Text** to:
